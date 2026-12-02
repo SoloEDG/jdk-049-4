@@ -1,6 +1,7 @@
 export type Point = { x: number; y: number };
 export type Pose = Point & { angle: number };
 export type LayerMode = "combined" | "plate" | "filter";
+export type ReadMode = "visual" | "touch";
 export type SymbolName = "diamond" | "arrow" | "gate";
 export interface Room {
   id: string;

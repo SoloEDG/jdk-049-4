@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.verify/
 .DS_Store
 
 # PINRU annotation baseline

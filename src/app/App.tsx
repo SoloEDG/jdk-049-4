@@ -4,11 +4,13 @@ import { RailControl } from "@/features/mechanism";
 import { LayerControls } from "@/features/patterns";
 import { Readout } from "@/features/clues";
 import { Archive, RoomMap, rooms } from "@/features/progress";
+import { ReadModeSwitch, TouchPanel, TouchReader, useTouchProbe } from "@/features/touch";
 import { useGame } from "./useGame";
 import { Stage } from "./Stage";
 
 export function App() {
   const s = useGame();
+  const touch = useTouchProbe(s.room, s.submitTouch);
   const next = rooms[rooms.findIndex((room) => room.id === s.room.id) + 1];
   return (
     <>
@@ -44,17 +46,22 @@ export function App() {
               <BookOpen size={15} /> {s.room.material}
             </span>
           </header>
-          <Stage
-            key={s.room.id}
-            room={s.room}
-            run={s.run}
-            mode={s.mode}
-            zoom={s.zoom}
-            ready={s.reading.ready}
-            onZoom={s.setZoom}
-            onPose={s.pose}
-            onScan={s.onScan}
-          />
+          <ReadModeSwitch value={s.readMode} onChange={s.setReadMode} />
+          {s.readMode === "visual" ? (
+            <Stage
+              key={s.room.id}
+              room={s.room}
+              run={s.run}
+              mode={s.mode}
+              zoom={s.zoom}
+              ready={s.reading.ready}
+              onZoom={s.setZoom}
+              onPose={s.pose}
+              onScan={s.onScan}
+            />
+          ) : (
+            <TouchReader key={s.room.id} room={s.room} probe={touch} />
+          )}
           <footer className="stage-footer">
             <span>
               <i className={s.reading.ready ? "ready-dot" : ""} />
@@ -75,6 +82,14 @@ export function App() {
           <LayerControls mode={s.mode} onMode={s.setMode} />
           <FilterControls pose={s.run.pose} onPose={s.pose} onReset={s.reset} />
           <RailControl rail={s.run.rail} onRail={s.setRail} />
+          {s.readMode === "touch" && (
+            <TouchPanel
+              room={s.room}
+              ready={s.mechanism.ready}
+              collected={s.collected}
+              probe={touch}
+            />
+          )}
           <Readout
             room={s.room}
             hints={s.run.hints}

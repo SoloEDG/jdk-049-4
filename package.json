@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "verify:touch": "esbuild src/features/touch/verify/runCheck.ts --bundle --platform=node --format=esm --outfile=.verify/touch-check.mjs && node .verify/touch-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

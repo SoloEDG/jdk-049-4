@@ -514,3 +514,442 @@ button:not(:disabled):hover {
     min-height: 43px;
   }
 }
+
+/* ========== 指尖读纹模式 ========== */
+.read-mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 14px;
+  flex-wrap: wrap;
+}
+.read-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid #b5bba7;
+  border-radius: 6px;
+  background: var(--paper);
+}
+.read-mode-switch button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  text-align: left;
+  color: var(--muted);
+}
+.read-mode-switch button span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.read-mode-switch button strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.read-mode-switch button small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.read-mode-switch button[aria-pressed="true"] {
+  background: #354835;
+  color: #f4f8e9;
+}
+.read-mode-switch button[aria-pressed="true"] strong,
+.read-mode-switch button[aria-pressed="true"] small {
+  color: #eef4dd;
+}
+.read-mode-note {
+  flex: 1;
+  min-width: 220px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.touch-canvas {
+  cursor: crosshair;
+}
+.touch-canvas:active {
+  cursor: crosshair;
+}
+.touch-input-hints {
+  position: absolute;
+  left: 13px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.touch-input-hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  color: #e3eccf;
+  background: #252e24e8;
+  border: 1px solid #46523f;
+  border-radius: 4px;
+}
+.touch-panel .section-heading span {
+  color: #4b6344;
+  font-weight: 700;
+}
+.output-toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.toggle-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  font-size: 12px;
+  color: var(--muted);
+}
+.toggle-chip.is-on {
+  background: #354835;
+  border-color: #354835;
+  color: #f4f8e9;
+}
+.toggle-chip:disabled {
+  opacity: 0.55;
+}
+.touch-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 4px 0 10px;
+}
+.touch-note strong {
+  color: #43573e;
+}
+.touch-scale-row {
+  grid-template-columns: 64px 1fr 46px;
+}
+.touch-meters {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #ecebdf;
+  padding: 9px 11px;
+  margin: 6px 0 12px;
+}
+.meter-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.meter-line b {
+  font: 600 11.5px "IBM Plex Mono", monospace;
+  color: var(--ink);
+}
+.meter-line b.ok-text {
+  color: #4d6b2c;
+}
+.meter-line b.rate-over {
+  color: #a3452c;
+}
+.touch-meter-bar {
+  position: relative;
+  height: 7px;
+  border-radius: 4px;
+  background: #d3d7c2;
+  margin: 3px 0 7px;
+  overflow: visible;
+}
+.touch-meter-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #617c3f;
+  transition: width 0.15s linear;
+}
+.touch-meter-bar i.over {
+  background: #b5532f;
+}
+.touch-meter-bar em {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 11px;
+  background: #33432b;
+}
+.announce-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid #b5bba7;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 13px;
+}
+.announce-row button {
+  min-height: 36px;
+  border: 0;
+  border-right: 1px solid #b5bba7;
+  background: var(--paper);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.announce-row button:last-child {
+  border-right: 0;
+}
+.announce-row button.is-active {
+  background: #d3dfb7;
+  color: #2c3d24;
+  font-weight: 700;
+}
+.rhythm-block {
+  margin-bottom: 12px;
+}
+.rhythm-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #4b6344;
+  font-size: 11px;
+  padding: 2px 4px;
+}
+.rhythm-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #202a20;
+  overflow: hidden;
+}
+.rhythm-empty {
+  font-size: 10.5px;
+  color: #8b977e;
+}
+.rm {
+  display: inline-block;
+  width: 4px;
+  border-radius: 1px;
+  background: #bcc8a4;
+  flex: 0 0 auto;
+}
+.rm-tick {
+  background: #bcc8a4;
+}
+.rm-edge {
+  background: #d9ee98;
+}
+.rm-junction {
+  background: #f0b35e;
+  width: 6px;
+}
+.rm-accent {
+  background: #e08a5b;
+}
+.touch-log {
+  list-style: none;
+  max-height: 218px;
+  overflow-y: auto;
+  margin: 0 0 12px;
+  border-top: 1px solid var(--line);
+}
+.touch-log li {
+  display: flex;
+  gap: 8px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.touch-log li .log-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #7c8265;
+}
+.touch-log li strong {
+  display: block;
+  font-size: 12px;
+}
+.touch-log li p {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.log-gap .log-dot {
+  background: #5b7c2c;
+}
+.log-drop .log-dot {
+  background: #c99a3f;
+}
+.log-detour .log-dot {
+  background: #4f7d9c;
+}
+.log-junction .log-dot {
+  background: #b5532f;
+}
+.touch-log-empty {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  padding: 10px 2px !important;
+}
+.touch-check {
+  margin-bottom: 13px;
+}
+.check-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 39px;
+  border: 1px solid #6f8060;
+  border-radius: 4px;
+  background: #e3e9d2;
+  font-size: 12px;
+  font-weight: 700;
+  color: #33432b;
+}
+.check-button:disabled {
+  opacity: 0.6;
+}
+.check-report {
+  margin-top: 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  padding: 9px 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.check-report > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.check-ok {
+  color: #4d6b2c;
+}
+.check-fail {
+  color: #a3452c;
+}
+.check-report ul {
+  list-style: none;
+}
+.check-row {
+  display: flex;
+  gap: 7px;
+  padding: 6px 0;
+  border-top: 1px dashed var(--line);
+}
+.check-row:first-child {
+  border-top: 0;
+}
+.check-row svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+.check-row.pass svg {
+  color: #4d6b2c;
+}
+.check-row.fail svg {
+  color: #a3452c;
+}
+.check-row strong {
+  display: block;
+  font-size: 11.5px;
+}
+.check-row span {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.touch-submit {
+  margin-top: 2px;
+}
+.touch-submit-button {
+  width: 100%;
+}
+.touch-submit-reason {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 8px;
+  min-height: 34px;
+}
+.touch-submit-reason.ok {
+  color: #4d6b2c;
+}
+.touch-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.touch-room-tag {
+  margin-top: 8px;
+  font: 10.5px "IBM Plex Mono", monospace;
+  color: var(--muted);
+}
+@media (max-width: 650px) {
+  .read-mode-bar {
+    gap: 8px;
+  }
+  .read-mode-switch {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .read-mode-note {
+    min-width: 0;
+  }
+  .touch-input-hints {
+    left: 6px;
+    bottom: 6px;
+    gap: 4px;
+  }
+  .touch-input-hints span {
+    font-size: 9.5px;
+    padding: 4px 6px;
+  }
+  .touch-log {
+    max-height: 168px;
+  }
+}
